@@ -1,0 +1,11 @@
+{
+  "name": "nextjs-claude-workflow",
+  "version": "0.3.0",
+  "description": "Iteration-based development workflow for Next.js projects with Claude Code",
+  "author": {
+    "name": "MonoLingo Team"
+  },
+  "keywords": ["workflow", "planning", "documentation", "nextjs", "iteration"],
+  "license": "MIT",
+  "autoDiscovery": true
+}
