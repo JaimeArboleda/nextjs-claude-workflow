@@ -4,6 +4,7 @@ description: Archive completed iteration and prepare for next one
 allowed-tools:
   - Read
   - Write
+  - Edit
   - Bash
   - Glob
   - AskUserQuestion
@@ -27,6 +28,7 @@ allowed-tools:
 5. **Show dry-run plan before any changes**:
    - Files to create in `planning/history/iteration-XXX/`
    - Files to remove from `planning/active/`
+   - Completed items to move to `planning/implemented.md`
    - Incomplete items to return to backlog
    - Ask user to confirm.
 
@@ -79,9 +81,19 @@ allowed-tools:
       - [Setup needed or caveats]
       ```
 
-8. **Handle incomplete work** (if any):
-   - Create `planning/history/iteration-XXX/pending.md`
-   - Return incomplete items to `planning/backlog.md` (uncheck them, add note: `[Returned from iteration-XXX]`)
+8. **Handle backlog items**:
+
+   a. **Classify items**: Cross-reference items from `new-iteration.md` against `log-iteration.md` to determine which were completed vs incomplete. Match by item ID (`#XXX`).
+
+   b. **Move completed items to `implemented.md`**:
+      - Read `planning/implemented.md` (or create it with `# Implemented` heading if it doesn't exist)
+      - Append a `## Iteration XXX` section with completed items in their original format (no checkboxes)
+      - **Remove** these items from `planning/backlog.md` by matching their ID
+      - Items added via `/add-feature` that weren't originally in backlog are still recorded in `implemented.md`
+
+   c. **Return incomplete items** (if any):
+      - Create `planning/history/iteration-XXX/pending.md`
+      - Add note `[Returned from iteration-XXX]` to these items in `planning/backlog.md`
 
 9. **Clean up active directory**:
    ```bash
@@ -95,7 +107,7 @@ allowed-tools:
 
 11. **Output**: Confirm archive, list files, highlight incomplete items. Recommend:
     ```
-    git add planning/history/iteration-XXX/ && git commit -m "Finalize iteration XXX"
+    git add planning/history/iteration-XXX/ planning/implemented.md planning/backlog.md && git commit -m "Finalize iteration XXX"
     ```
     If using a branch: suggest merging to main.
     Next: "Review `planning/history/iteration-XXX/human-tests.md`, then `/pick-from-backlog`"

@@ -35,22 +35,20 @@ allowed-tools:
    # Iteration XXX Items
 
    ## Selected from Backlog
-   - [ ] Description (#NNN) [tags] {priority: X}
+   - Description (#NNN) [tags] {priority: X}
 
    ## Added Manually
    (Items added via /add-feature will appear here)
    ```
 
-7. **Mark items as picked in backlog**: Change `- [ ]` to `- [x]` for selected items. Do NOT remove them.
-
-8. **Suggest git branch**:
+7. **Suggest git branch**:
    ```
    Recommended: git checkout -b iteration/XXX-brief-description
    ```
 
-9. **Run consistency check**:
+8. **Run consistency check**:
    ```bash
    python "${CLAUDE_PLUGIN_ROOT}/scripts/consistency-check.py"
    ```
 
-10. **Output**: List items added, their IDs. Next: `/plan-iteration`
+9. **Output**: List items added, their IDs. Next: `/plan-iteration`

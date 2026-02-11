@@ -16,7 +16,7 @@ allowed-tools:
 
 1. **Gather feature description** via AskUserQuestion (1-2 sentences).
 
-2. **Search backlog for duplicates**: Read `planning/backlog.md` (if exists) and search for similar items. If a match is found, ask: "Found similar item: [description] (#XXX). Same one?" If yes, mark it as `- [x]` in backlog and copy to iteration.
+2. **Search backlog for duplicates**: Read `planning/backlog.md` (if exists) and search for similar items. If a match is found, ask: "Found similar item: [description] (#XXX). Same one?" If yes, copy it to iteration (it stays in backlog until finalized).
 
 3. **Handle ID**:
    - If from backlog: preserve existing ID and metadata
@@ -36,7 +36,7 @@ allowed-tools:
      (Items picked via /pick-from-backlog appear here)
 
      ## Added Manually
-     - [ ] Description (#NNN) [tags]
+     - Description (#NNN) [tags]
      ```
 
 5. **Output**: Show added item, whether from backlog or new. Next: `/plan-iteration`

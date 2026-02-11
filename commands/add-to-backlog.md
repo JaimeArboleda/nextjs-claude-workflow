@@ -38,7 +38,7 @@ allowed-tools:
 
    Item format:
    ```markdown
-   - [ ] Description (#XXX) [tag1, tag2] {priority: High} {depends-on: #YYY}
+   - Description (#XXX) [tag1, tag2] {priority: High} {depends-on: #YYY}
    ```
 
    Add to the appropriate section (Features/Bugs/Technical Debt).

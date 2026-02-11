@@ -20,7 +20,7 @@ Modify project direction top-down: overview first, then plan, then backlog.
    - What should be removed or deprioritized
    - What should be added or prioritized
 
-2. **Read current state**: `docs/overview.md` (error if missing), `planning/plan-overview.md`, `planning/backlog.md`, `docs/scope-changes.md` (all if they exist).
+2. **Read current state**: `docs/overview.md` (error if missing), `planning/plan-overview.md`, `planning/backlog.md`, `planning/implemented.md`, `docs/scope-changes.md` (all if they exist).
 
 3. **Show dry-run preview**: Before any changes, present what will be modified in each file. Ask user to confirm.
 
@@ -50,7 +50,7 @@ Modify project direction top-down: overview first, then plan, then backlog.
 
 6. **Update `planning/plan-overview.md`** (if exists): Revise phases, mark deprecated milestones, add new phases.
 
-7. **Update `planning/backlog.md`** (if exists): Mark irrelevant items with `[Deprioritized: scope change DATE]` or remove them (ask user). Add new items, adjust priorities.
+7. **Update `planning/backlog.md`** (if exists): Mark irrelevant items with `[Deprioritized: scope change DATE]` or remove them (ask user). Add new items, adjust priorities. Review `planning/implemented.md` to understand what's already built before deprioritizing related items.
 
 8. **Output**: Summary of all changes. Recommend:
    ```

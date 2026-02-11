@@ -13,8 +13,9 @@ This project follows an iteration-based development workflow. All work is organi
 
 ### Planning Files
 - **`planning/plan-overview.md`** - Strategic roadmap and milestones
-- **`planning/backlog.md`** - All pending features, bugs, improvements
-  - Item format: `- [ ] Description (#XXX) [tags] {priority: High} {depends-on: #YYY}`
+- **`planning/backlog.md`** - Pending features, bugs, improvements (items removed when implemented)
+  - Item format: `- Description (#XXX) [tags] {priority: High} {depends-on: #YYY}`
+- **`planning/implemented.md`** - Completed backlog items, grouped by iteration
 - **`planning/active/new-iteration.md`** - Items selected for current iteration
 - **`planning/active/plan-iteration.md`** - Detailed implementation plan
 - **`planning/active/log-iteration.md`** - Real-time log of changes during implementation
@@ -56,7 +57,7 @@ python ${CLAUDE_PLUGIN_ROOT}/scripts/consistency-check.py
 
 ### 5. Testing and Finalization
 - `/test-iteration` - Run automated tests from the plan's testing strategy
-- `/finalize-iteration` - Archive iteration to `planning/history/iteration-XXX/`, generate QA checklist, return incomplete items to backlog
+- `/finalize-iteration` - Archive iteration to `planning/history/iteration-XXX/`, move completed items to `implemented.md`, return incomplete items to backlog
 - `/document-tests` - Format user test results into `tests-results.md`
 - `/hotfix` - Fix issues found during manual testing, document in `fixes.md`
 
@@ -93,11 +94,13 @@ python ${CLAUDE_PLUGIN_ROOT}/scripts/consistency-check.py
 - Use `/checkpoint-iteration` before breaks or before risky changes
 - Commit to git after significant milestones
 
-### Backlog
+### Backlog & Specs
 - Use consistent IDs (#001, #002) across all types
 - Mark dependencies: `{depends-on: #001}`
 - Add tags for filtering: `[performance]`, `[ui]`, `[bug]`
 - Periodically review and prune outdated items
+- **Full spec view**: `backlog.md` (pending) + `implemented.md` (done) = complete project specs
+- Completed items are automatically moved to `implemented.md` during `/finalize-iteration`
 
 ### Testing
 - Run `/test-iteration` before finalizing
@@ -114,4 +117,4 @@ Sequential starting from 001. All files within an iteration must include the num
 If an iteration needs to be abandoned:
 1. Document reasons in `log-iteration.md`
 2. Run `/finalize-iteration` to archive the attempt
-3. Incomplete items automatically return to `backlog.md` via `pending.md`
+3. Incomplete items return to `backlog.md` via `pending.md`; completed items move to `implemented.md`

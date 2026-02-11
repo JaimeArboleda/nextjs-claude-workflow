@@ -21,7 +21,7 @@ Generate a comprehensive project status summary for instant context.
      python "${CLAUDE_PLUGIN_ROOT}/scripts/get-next-iteration.py"
      ```
    - Read the most recent 1-2 iteration summaries
-   - Read `planning/plan-overview.md` and `planning/backlog.md` (if exist)
+   - Read `planning/plan-overview.md`, `planning/backlog.md`, and `planning/implemented.md` (if exist)
 
 2. **Analyze current state**: Is there an active iteration? What step? Any blockers? Are we between iterations?
 
@@ -44,14 +44,16 @@ Generate a comprehensive project status summary for instant context.
    ## What's Next
    **Recommended action:** [specific command and why]
 
-   ## Backlog
-   **Total:** X items (Y high priority)
+   ## Specs Overview
+   **Pending (backlog):** X items (Y high priority)
+   **Implemented:** Z items (across N iterations)
    **Suggested focus:** [based on priorities]
 
    ## Quick Stats
    - Iterations completed: X
    - Active iteration: Yes/No
-   - Backlog items: X
+   - Pending backlog items: X
+   - Implemented items: Z
    ```
 
 ## Notes

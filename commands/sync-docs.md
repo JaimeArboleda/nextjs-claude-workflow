@@ -18,7 +18,7 @@ Help existing projects adopt the workflow by creating documentation from existin
 
 1. **Scan project**: Use Glob to find `package.json`, `README.md`, code structure (`app/`, `components/`, `lib/`), and any existing documentation.
 
-2. **Check which workflow files exist**: `docs/overview.md`, `planning/plan-overview.md`, `planning/backlog.md`, `.claude/workflow.md`, `.claude/documentation-rules.md`. For any that exist, ask: "Overwrite, merge, or skip?"
+2. **Check which workflow files exist**: `docs/overview.md`, `planning/plan-overview.md`, `planning/backlog.md`, `planning/implemented.md`, `.claude/workflow.md`, `.claude/documentation-rules.md`. For any that exist, ask: "Overwrite, merge, or skip?"
 
 3. **Copy workflow templates** (if needed):
    ```bash
